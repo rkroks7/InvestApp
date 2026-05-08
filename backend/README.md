@@ -1,51 +1,67 @@
 # InvestApp Backend
 
-A robust Node.js backend service for the InvestApp platform, providing authentication, user management, and API services.
+A simple and extendable backend for InvestApp built with Node.js and TypeScript.
 
-## 📚 Documentation
+## Tech Stack
 
-For comprehensive documentation, visit the [docs](./docs/) directory:
+- Node.js
+- TypeScript
+- Express
+- Sequelize ORM
+- MySQL / PostgreSQL drivers
+- Passport + Google OAuth 2.0
+- JWT authentication
+- Nodemailer for email flows
+- AWS S3 file upload support
 
-- **[📖 Main Documentation](./docs/README.md)** - Complete documentation index
-- **[🔐 Authentication](./docs/auth/)** - Google OAuth and authentication setup
-- **[🔌 API Reference](./docs/api/)** - Detailed API endpoint documentation
-- **[🛠️ Development Guide](./docs/development/)** - Development setup and standards
-- **[🚀 Deployment Guide](./docs/deployment/)** - Production deployment strategies
+## What this backend does
 
-## 🚀 Quick Start
+- User registration and login
+- Email verification and password recovery flows
+- Google OAuth authentication
+- Stock and trading API endpoints
+- Admin user and stock management APIs
+- Health and status endpoint
+
+## Quick Start
 
 ```bash
-# Install dependencies
+cd backend
 npm install
-
-# Configure environment
 cp .env.example .env
-# Edit .env with your configuration
-
-# Start development server
+# update .env with your environment values
 npm run dev
 ```
 
-## 🏗️ Architecture
+## Environment
 
-The backend follows a modular controller architecture:
+Create a `.env` file with values for:
 
-- **Authentication Services** - User registration, login, email verification
-- **Google OAuth Integration** - Seamless Google authentication
-- **Health Monitoring** - System health checks and monitoring
-- **Database Management** - MySQL with Sequelize ORM
+- `PORT`
+- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+- `JWT_SECRET`
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+- `EMAIL_HOST`, `EMAIL_USER`, `EMAIL_PASS`
+- `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`
 
-## 🔧 Key Features
+## Project structure
 
-- ✅ JWT-based authentication
-- ✅ Google OAuth 2.0 integration
-- ✅ Email verification system
-- ✅ Modular controller architecture
-- ✅ Comprehensive error handling
-- ✅ Health check endpoints
-- ✅ Database connection pooling
-- ✅ TypeScript support
+- `src/app.ts` — main server entry point
+- `src/controllers/` — route handlers organized by feature
+- `src/routes/` — Express routing definitions
+- `src/models/` — Sequelize data models
+- `src/services/` — shared business logic and helper services
+- `src/utils/` — utilities, middleware, and config helpers
+- `src/scripts/` — helper scripts such as seed data
+- `docs/` — architecture, API, auth, and development guides
 
-## 📞 Support
+## Useful commands
 
-For issues and questions, check the documentation in the `docs/` directory or review the troubleshooting guides.
+- `npm run dev` — start development server with auto-reload
+- `npm run seed` — seed sample stock data
+
+## Notes
+
+- This backend is designed for modular growth and easy API extension.
+- Use the `docs/` folder for detailed API and authentication documentation.
+- Update `.env` values before starting the app.
