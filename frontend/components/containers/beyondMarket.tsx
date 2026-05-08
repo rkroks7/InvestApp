@@ -3,11 +3,74 @@
 import { Heading } from "@/components/ui";
 import { Clock } from "lucide-react";
 import { HighDemandStocks, LowDemandStocks, NotableActivity, PrivateMarketNews } from "../subcomponents";
+import { useEffect, useState } from "react";
+
+type Product = {
+  id: number;
+  company_name: string;
+  logo: string;
+  price: number;
+  price_change: number;
+};
+
+type Stock = {
+  id: string;
+  name: string;
+  logo: string;
+  changeINR: string;
+  changePct: string;
+  price: string;
+  valuation: string;
+  rawChange: number;
+};
 
 export function BeyondMarket() {
+
+  const [highDemand, setHighDemand] = useState<Stock[]>([]);
+  const [lowDemand, setLowDemand] = useState<Stock[]>([]);
+
+  useEffect(() => {
+    const token = localStorage.getItem("auth_token");
+
+    fetch("http://localhost:8888/api/admin/stocks", {
+      headers: {
+        token: token || "",
+      },
+    })
+      .then(res => res.json())
+      .then((data) => {
+        const allStocks: Stock[] = (data.data?.stocks || data.data || []).map((p: Product) => ({
+          id: String(p.id),
+          name: p.company_name,
+          logo: p.logo,
+          changeINR: String(p.price_change),
+          changePct: ((p.price_change / p.price) * 100).toFixed(2),
+          price: `₹${p.price}`,
+          valuation: "—",
+          rawChange: p.price_change,
+        }));
+
+        const high = allStocks
+          .filter(s => s.rawChange > 0)
+          .sort((a, b) => b.rawChange - a.rawChange)
+          .slice(0, 10);
+
+        const low = allStocks
+          .filter(s => s.rawChange < 0)
+          .sort((a, b) => a.rawChange - b.rawChange)
+          .slice(0, 10);
+
+        setHighDemand(high);
+        setLowDemand(low);
+      })
+      .catch(err => console.error(err));
+
+  }, []); // ✅ THIS WAS MISSING
+
   return (
-    <section className="">
+    <section>
       <div className="appContainer py-16 md:py-20 flex flex-col gap-6 text-center">
+
         {/* Header */}
         <div className="max-w-3xl mx-auto">
           <Heading as="h2" className="mb-3">
@@ -22,7 +85,6 @@ export function BeyondMarket() {
 
         {/* Status bar */}
         <div className="flex flex-col md:flex-row items-center justify-between text-base text-themeTealLight gap-4">
-          {/* Left: label + badges */}
           <div className="flex items-center gap-3">
             <span className="font-semibold text-themeTeal">
               What’s Going on Today
@@ -37,40 +99,15 @@ export function BeyondMarket() {
             </span>
           </div>
 
-          {/* Right: last updated */}
           <div className="flex items-center gap-2 text-sm text-themeTealLighter">
             <Clock className="w-4 h-4" />
             <span>Last updated: 2 minutes ago</span>
           </div>
         </div>
 
-        <HighDemandStocks
-          items={[
-            { id: "tcs", name: "", logo: "/images/logos/tcs.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "jio", name: "", logo: "/images/logos/jio.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "airtel", name: "", logo: "/images/logos/airtel.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tata", name: "", logo: "/images/logos/tata.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tcs1", name: "", logo: "/images/logos/tcs.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "jio1", name: "", logo: "/images/logos/jio.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "airtel1", name: "", logo: "/images/logos/airtel.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tata1", name: "", logo: "/images/logos/tata.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-          ]}
-          autoplayMs={8000}
-        />
-
-        <LowDemandStocks
-          items={[
-            { id: "tcs", name: "", logo: "/images/logos/tcs.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "jio", name: "", logo: "/images/logos/jio.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "airtel", name: "", logo: "/images/logos/airtel.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tata", name: "", logo: "/images/logos/tata.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tcs1", name: "", logo: "/images/logos/tcs.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "jio1", name: "", logo: "/images/logos/jio.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "airtel1", name: "", logo: "/images/logos/airtel.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-            { id: "tata1", name: "", logo: "/images/logos/tata.webp", changeINR: "290.58", changePct: "66", price: "350.92", valuation: "840.52B" },
-          ]}
-          autoplayMs={8000}
-        />
+        {/* 🔥 REAL DATA */}
+        <HighDemandStocks items={highDemand} autoplayMs={8000} />
+        <LowDemandStocks items={lowDemand} autoplayMs={8000} />
 
         <div className="grid gap-6 md:grid-cols-3">
           <div className="md:col-span-2">

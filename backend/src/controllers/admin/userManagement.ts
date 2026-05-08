@@ -51,7 +51,9 @@ export const getUserById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    const user = await db.CmsUser.findByPk(id, {
+    const userId = Array.isArray(id) ? id[0] : id;
+
+    const user = await db.CmsUser.findByPk(userId, {
       attributes: { exclude: ['password'] }
     });
 
@@ -205,8 +207,10 @@ export const updateUser = async (req: Request, res: Response) => {
     const updaterId = (req.user as any)?.user_id;
     
     console.log(`🔍 Updating CMS user - Updater ID: ${updaterId}, Updater Role: ${updaterRole}`);
+    
+    const userId = Array.isArray(id) ? id[0] : id;
 
-    const user = await db.CmsUser.findByPk(id);
+    const user = await db.CmsUser.findByPk(userId);
     if (!user) {
       return res.status(404).json({
         success: false,
@@ -292,7 +296,8 @@ export const deleteUser = async (req: Request, res: Response) => {
     const currentUserRole = (req.user as any)?.role;
     const currentUserId = (req.user as any)?.user_id;
 
-    const user = await db.CmsUser.findByPk(id);
+    const userId = Array.isArray(id) ? id[0] : id;
+    const user = await db.CmsUser.findByPk(userId);
     if (!user) {
       return res.status(404).json({
         success: false,

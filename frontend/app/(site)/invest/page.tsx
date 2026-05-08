@@ -112,27 +112,27 @@ export default function Invest() {
         heading="Explore Our Investment Opportunities"
         description="Find the best opportunities in the private market to diversify and grow your investments."
         linkText="Sign up to Learn More"
-        linkHref="#"
+        linkHref="http://localhost:3000/register/step-1"
       />
 
       <section className="appContainer py-8 md:py-12">
         {/* layout */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[max-content_minmax(0,1fr)]">
+        <div className="flex justify-center">
           {/* left column: desktop sidebar */}
-          <aside className="hidden md:block md:w-auto md:max-w-max md:justify-self-start">
+          {/* <aside className="hidden md:block md:w-auto md:max-w-max md:justify-self-start">
             <FilterSidebar />
-          </aside>
+          </aside> */}
 
           {/* right column: results */}
-          <main className="min-w-0">
+          <main className="w-full max-w-4xl">
             {/* header row: consistent on all screens */}
             <div className="mb-4">
                 {/* row: mobile → heading left, Filters right; desktop → heading left, search right */}
                 <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto] md:gap-3">
-                    <Heading as="h5" className="font-semibold">Search Results</Heading>
+                    <Heading as="h5" className="font-semibold text-white">Search Results</Heading>
 
                     {/* Filters toggle (mobile only) */}
-                    <button
+                    {/* <button
                     type="button"
                     onClick={() => setShowFilters(v => !v)}
                     className="inline-flex items-center gap-2 rounded-sm border border-themeTealLighter px-3 py-2 text-sm text-themeTeal md:hidden cursor-pointer"
@@ -141,7 +141,7 @@ export default function Invest() {
                     >
                     {showFilters ? <X className="h-4 w-4" /> : <SlidersHorizontal className="h-4 w-4" />}
                     {showFilters ? "Close" : "Filters"}
-                    </button>
+                    </button> */}
 
                     {/* Search input (desktop only in this row) */}
                     <div className="hidden lg:block lg:w-80 lg:justify-self-end">
@@ -152,7 +152,7 @@ export default function Invest() {
                             placeholder="Search..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full p-1.5 outline-none bg-transparent text-themeTeal"
+                            className="w-full p-1.5 outline-none bg-transparent text-white"
                             />
                         </div>
                     </div>
@@ -182,13 +182,13 @@ export default function Invest() {
                 <div className="text-red-600">{error}</div>
               </div>
             ) : (
-              <ProductList items={filtered} pageSize={5} />
+              <ProductList items={filtered} pageSize={5} showWishlist={false} />
             )}
           </main>
         </div>
 
         {/* mobile drawer */}
-        {showFilters && (
+        {/* {showFilters && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0 bg-black/40" onClick={() => setShowFilters(false)} />
             <div className="absolute inset-y-0 left-0 w-[86%] max-w-sm bg-themeTealWhite shadow-xl overflow-y-auto">
@@ -203,7 +203,7 @@ export default function Invest() {
               </div>
             </div>
           </div>
-        )}
+        )} */}
       </section>
     </>
   );

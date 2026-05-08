@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   Facebook,
   Twitter,
@@ -10,94 +9,123 @@ import {
   Instagram,
   Plus,
   Minus,
+  X,
 } from "lucide-react";
 import { Button } from "../ui";
 
-type LinkItem = { label: string; href: string };
+type LinkItem = { label: string; content: string };
 type LinkGroup = { title: string; items: LinkItem[] };
 
 const groups: LinkGroup[] = [
   {
-    title: "Products",
+    title: "Features",
     items: [
-      { label: "InvestApp Marketplace", href: "#" },
-      { label: "InvestApp Pro", href: "#" },
-      { label: "InvestApp Data", href: "#" },
-      { label: "Custom Index", href: "#" },
+      {
+        label: "Portfolio Tracking",
+        content: "Track your private investments and monitor their performance over time.",
+      },
+      {
+        label: "Market Insights",
+        content: "Get real-time insights into private market trends and activities.",
+      },
+      {
+        label: "Private Market News",
+        content: "Stay updated with the latest private market news and developments.",
+      },
+      {
+        label: "Analytics Dashboard",
+        content: "Visualize your investments with charts and analytics.",
+      },
     ],
   },
   {
-    title: "Featured Insights",
+    title: "Resources",
     items: [
-      { label: "Private Market Education", href: "#" },
-      { label: "Private Market Updates", href: "#" },
-      { label: "Investment Outlook", href: "#" },
-      { label: "2025 Tech IPO Calendar", href: "#" },
+      {
+        label: "Investor Education",
+        content: "Learn the basics of investing in private markets.",
+      },
+      {
+        label: "Market Trends",
+        content: "Explore trends across sectors like fintech, SaaS, and AI.",
+      },
+      {
+        label: "Learning Hub",
+        content: "Access curated content to improve your investing knowledge.",
+      },
+      {
+        label: "FAQs",
+        content: "Find answers to commonly asked questions.",
+      },
     ],
   },
   {
     title: "About",
     items: [
-      { label: "Press Releases", href: "#" },
-      { label: "In the News", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "FAQs", href: "#" },
+      {
+        label: "About Project",
+        content: "This is a final year B.Tech project focused on private market investing.",
+      },
+      {
+        label: "Contact",
+        content: "You can reach out via email for queries or feedback.",
+      },
+      {
+        label: "Feedback",
+        content: "We welcome your suggestions to improve the platform.",
+      },
     ],
   },
   {
     title: "Legal",
     items: [
-      { label: "Disclaimers & Disclosures", href: "#" },
-      { label: "Form CRS", href: "#" },
-      { label: "Terms of Use", href: "#" },
-      { label: "Privacy Policy", href: "#" },
-      { label: "Cookies Settings", href: "#" },
+      {
+        label: "Privacy Policy",
+        content: "Your data is not stored or shared in this demo application.",
+      },
+      {
+        label: "Terms of Use",
+        content: "This application is intended for educational purposes only.",
+      },
     ],
   },
 ];
 
 export default function Footer() {
   const [open, setOpen] = useState<number | null>(null);
+  const [modal, setModal] = useState<{ title: string; content: string } | null>(null);
 
   return (
     <footer className="bg-themeTeal text-themeTealWhite">
       <div className="appContainer py-12 md:py-16">
-        <p className="mb-6 text-lg font-medium">Find your next potential opportunity</p>
+
+        <p className="mb-6 text-lg font-medium">
+          Explore opportunities in private markets
+        </p>
 
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {groups.map((g, i) => (
-            <nav key={g.title} className="border-b border-white/10 pb-3 lg:border-0 lg:pb-0">
+            <nav key={g.title}>
               <button
-                type="button"
-                className="flex w-full items-center justify-between lg:cursor-default"
-                aria-expanded={open === i}
-                aria-controls={`footer-col-${i}`}
+                className="flex w-full items-center justify-between"
                 onClick={() => setOpen(open === i ? null : i)}
               >
-                <h4 className="py-1 text-lg font-medium">{g.title}</h4>
+                <h4 className="text-lg font-medium">{g.title}</h4>
                 <span className="lg:hidden">
-                  {open === i ? <Minus className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
+                  {open === i ? <Minus /> : <Plus />}
                 </span>
               </button>
 
-              {/* animated open/close */}
-              <div
-                id={`footer-col-${i}`}
-                className={[
-                  "grid overflow-hidden transition-[grid-template-rows,opacity] duration-300",
-                  open === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                  "lg:grid-rows-[1fr] lg:opacity-100",
-                ].join(" ")}
-              >
-                <ul className="min-h-0 mt-2 space-y-3 text-sm">
+              <div className={open === i ? "mt-2" : "hidden lg:block mt-2"}>
+                <ul className="space-y-3 text-sm">
                   {g.items.map((it) => (
                     <li key={it.label}>
-                      <Link
-                        href={it.href}
-                        className="transition-colors duration-200 hover:text-themeTealLight"
+                      <button
+                        onClick={() => setModal(it)}
+                        className="hover:text-themeTealLight transition"
                       >
                         {it.label}
-                      </Link>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -105,52 +133,65 @@ export default function Footer() {
             </nav>
           ))}
 
-          {/* 5th column: Social + CTA */}
+          {/* Social */}
           <div>
             <div className="mb-4 flex gap-3">
               {[Facebook, Twitter, Linkedin, Youtube, Instagram].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/20 transition-colors duration-200 hover:bg-white/30"
-                  aria-label="social"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
+                <span key={i} className="h-10 w-10 flex items-center justify-center rounded-full bg-white/20">
+                  <Icon />
+                </span>
               ))}
             </div>
 
-            <h4 className="text-lg font-medium">We’d love to hear from you</h4>
-            <p className="mt-1 mb-3 text-sm">
-              Our team is ready to guide you through the next steps towards accessing the private market.
+            <h4 className="text-lg font-medium">Get in touch</h4>
+            <p className="text-sm mt-1 mb-3">
+              Have questions or feedback? We'd love to hear from you.
             </p>
-            <Button type="submit" variant="solid" color="skyblue" size="sm" text="Contact Us" href="/" />
+
+            <Button
+              text="Contact"
+              className="bg-white text-themeTeal! hover:bg-grey-900"
+              onClick={() =>
+                window.open(
+                  "https://mail.google.com/mail/?view=cm&to=mohammadraja5436@gmail.com",
+                  "_blank"
+                )
+              }
+            />
           </div>
         </div>
 
-        <div className="my-8 h-px w-full bg-white/20" />
+        {/* Bottom */}
+        <div className="my-8 h-px bg-white/20" />
 
-        <div className="md:flex justify-between">
-          <p className="md:mb-6 text-sm">&copy; Copyright Invest App, 2025. All rights reserved.</p>
-          <p className="mb-6 text-sm">Developed by <Link href='https://www.crossatlanticsoftware.com/' target="_blank" className="transition duration-500 hover:text-themeTealLighter">Cross Atlantic Software</Link></p>
-        </div>
-
-        <div className="space-y-4 text-sm">
-          <h5 className="font-medium">Disclaimer</h5>
-          <p className="text-xs">
-            All investments involve risk, including the risk of loss of principal. You should carefully consider your
-            investment objectives, risks, transaction costs and other expenses before deciding to invest in options,
-            swaps or other investments.
-          </p>
-          <p className="text-xs">
-            This does not constitute an offer by Invest App to sell, or a solicitation of an offer to buy, any securities
-            and may not be used or relied upon in connection with any offer or sale of securities. An offer or solicitation
-            can be made only through the delivery of final offering document(s) and purchase agreement(s), and will be
-            subject to the terms and conditions and risks delivered in such documents. Any securities offered are offered
-            through Invest App, member FINRA/SIPC.
-          </p>
+        <div className="space-y-2 text-sm">
+          <p>© 2025 Invest App. All rights reserved.</p>
+          <p>Developed by Mohammad Raja, Abhishek Kumar, Maanyaay Agarwal, Nitesh Agarwal | B.Tech Final Year</p>
         </div>
       </div>
+
+      {/* 🔥 MODAL */}
+      {modal && (
+        <div
+          className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+          onClick={() => setModal(null)}
+        >
+          <div
+            className="bg-white text-black p-6 rounded-lg max-w-md w-[90%] relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setModal(null)}
+              className="absolute top-3 right-3"
+            >
+              <X />
+            </button>
+
+            <h3 className="text-lg font-semibold mb-2">{modal.label}</h3>
+            <p className="text-sm text-gray-600">{modal.content}</p>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

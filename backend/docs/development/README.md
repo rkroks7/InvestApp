@@ -1,6 +1,6 @@
 # 🛠️ Development Guide
 
-This guide covers development setup, coding standards, and best practices for the InvestApp backend.
+This guide covers development setup, coding standards, and best practices for the AltStock backend.
 
 ## 🚀 Development Setup
 

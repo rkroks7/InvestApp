@@ -68,7 +68,8 @@ export class EmailTemplateManagementController {
       await this.ensureDbReady();
       const { id } = req.params;
 
-      const template = await this.emailTemplateModel.findByPk(id);
+      const templateId = Array.isArray(id) ? id[0] : id;
+      const template = await this.emailTemplateModel.findByPk(templateId);
       if (!template) {
         return (res as any).error("Email template not found", HttpStatusCode.NOT_FOUND);
       }
@@ -88,7 +89,7 @@ export class EmailTemplateManagementController {
     try {
       await this.ensureDbReady();
       const { type, subject, body } = req.body;
-      const adminId = (req.user as any)?.user_id;
+      const adminId = (req as any).user?.user_id;
 
       if (!type || !subject || !body) {
         return (res as any).error("Type, subject, and body are required", HttpStatusCode.BAD_REQUEST);
@@ -127,9 +128,10 @@ export class EmailTemplateManagementController {
       await this.ensureDbReady();
       const { id } = req.params;
       const { type, subject, body } = req.body;
-      const adminId = (req.user as any)?.user_id;
+      const adminId = (req as any).user?.user_id;
 
-      const template = await this.emailTemplateModel.findByPk(id);
+      const templateId = Array.isArray(id) ? id[0] : id;
+      const template = await this.emailTemplateModel.findByPk(templateId);
       if (!template) {
         return (res as any).error("Email template not found", HttpStatusCode.NOT_FOUND);
       }
@@ -137,7 +139,7 @@ export class EmailTemplateManagementController {
       // Check if type is being changed and if new type already exists
       if (type && type !== template.type) {
         const existingTemplate = await this.emailTemplateModel.findOne({
-          where: { type, id: { [Op.ne]: id } }
+          where: { type, id: { [Op.ne]: templateId } }
         });
 
         if (existingTemplate) {
@@ -171,7 +173,8 @@ export class EmailTemplateManagementController {
       await this.ensureDbReady();
       const { id } = req.params;
 
-      const template = await this.emailTemplateModel.findByPk(id);
+      const templateId = Array.isArray(id) ? id[0] : id;
+      const template = await this.emailTemplateModel.findByPk(templateId);
       if (!template) {
         return (res as any).error("Email template not found", HttpStatusCode.NOT_FOUND);
       }

@@ -171,7 +171,7 @@ export default function KnowledgeCenterPage() {
   const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
     const crumbs: Crumb[] = [
         { label: "Home", href: "/" },
-        { label: "Knowledge Center" }
+        // { label: "Knowledge Center" }
     ];
 
   // Reset page when filters/search/sort change

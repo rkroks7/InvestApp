@@ -21,34 +21,34 @@ type Props = {
 
 export default function InvestorKnowledge({
   eyebrow = "",
-  title = "Level up your investor knowledge",
-  blurb = "Learn the basics, assess your risk tolerance, understand the benefits of our nominee service and learn how seriously we take our due diligence to protect your interests.",
+  title = "Master Private Market Investing",
+  blurb = "Build a strong foundation in private market investing. Learn how to evaluate opportunities, manage risks, and make informed decisions with confidence.",
   ctaLabel = "Visit our knowledge centre",
-  ctaHref = "#",
+  ctaHref = "http://localhost:3000/knowledge-center",
   items = [
     {
       id: "a1",
-      title: "Investing 101",
+      title: "Private Market Investing Basics",
       excerpt:
-        "Learn the basics, assess your risk tolerance, understand the benefits of our nominee service and learn how seriously we take our due diligence to protect your interests.",
+        "Understand how private equity works, how shares are valued, and what makes private markets different from public stock exchanges.",
     },
     {
       id: "a2",
-      title: "Investing 101",
+      title: "How to Evaluate Startups",
       excerpt:
-        "Learn the basics, assess your risk tolerance, understand the benefits of our nominee service and learn how seriously we take our due diligence to protect your interests.",
+        "Learn how to analyze business models, growth potential, and risks before investing in early-stage or pre-IPO companies.",
     },
     {
       id: "a3",
-      title: "Investing 101",
+      title: "Managing Risk in Private Investments",
       excerpt:
-        "Learn the basics, assess your risk tolerance, understand the benefits of our nominee service and learn how seriously we take our due diligence to protect your interests.",
+        "Discover strategies to diversify your portfolio, reduce exposure, and make smarter long-term investment decisions.",
     },
     {
       id: "a4",
-      title: "Investing 101",
+      title: "Understanding Liquidity & Exit Options",
       excerpt:
-        "Learn the basics, assess your risk tolerance, understand the benefits of our nominee service and learn how seriously we take our due diligence to protect your interests.",
+        "Explore how and when you can exit private investments through secondary markets, buybacks, or IPO events.",
     },
   ],
 }: Props) {
@@ -56,6 +56,7 @@ export default function InvestorKnowledge({
     <section className="bg-themeTealWhite">
       <div className="appContainer py-10 md:py-16">
         <div className="grid gap-8 md:grid-cols-3 md:items-center">
+          
           {/* Left copy */}
           <div className="md:pr-8">
             {eyebrow && (
@@ -63,11 +64,23 @@ export default function InvestorKnowledge({
                 {eyebrow}
               </p>
             )}
+
             <Heading as="h3" className="mb-3 text-themeTeal">
               {title}
             </Heading>
-            <p className="mb-5 text-themeTealLight">{blurb}</p>
-            <Button text={ctaLabel} color="skyblue" variant="link" size="nospace" href={ctaHref} icon={ChevronRight} />
+
+            <p className="mb-5 text-themeTealLight">
+              {blurb}
+            </p>
+
+            <Button
+              text={ctaLabel}
+              color="skyblue"
+              variant="link"
+              size="nospace"
+              href={ctaHref}
+              icon={ChevronRight}
+            />
           </div>
 
           {/* Right cards */}
@@ -81,11 +94,15 @@ export default function InvestorKnowledge({
                   <h4 className="mb-2 text-xl font-semibold text-themeTeal">
                     {it.title}
                   </h4>
-                  <p className="text-sm text-themeTealLight">{it.excerpt}</p>
+
+                  <p className="text-sm text-themeTealLight">
+                    {it.excerpt}
+                  </p>
                 </article>
               ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>

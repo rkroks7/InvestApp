@@ -203,7 +203,7 @@ export default function KnowledgeDetailPage() {
 
   const crumbs: Crumb[] = [
     { label: "Home", href: "/" },
-    { label: "Knowledge Center", href: "/knowledge-center" },
+    // { label: "Knowledge Center", href: "/knowledge-center" },
     { label: article.title },
   ];
 

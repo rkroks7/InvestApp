@@ -5,7 +5,12 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, A11y } from "swiper/modules";
 import { ArrowUp, TrendingUp } from "lucide-react";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import "swiper/css";
+
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import "swiper/css/pagination";
 
 type Share = {
@@ -36,10 +41,10 @@ function Logo({ name, src }: { name: string; src: string }) {
   return (
     <div>
       <Image
-        src={src.startsWith("/") ? src : `/${src.replace(/^\/+/, "")}`}
+        src= {src}
         alt={`${name} logo`}
-        width={100}
-        height={50}
+        width={40}
+        height={40}
         className="object-contain"
         onError={() => setErr(true)}
       />

@@ -35,10 +35,10 @@ function Logo({ name, src }: { name: string; src: string }) {
   return (
     <div>
       <Image
-        src={src.startsWith("/") ? src : `/${src.replace(/^\/+/, "")}`}
+        src={src}
         alt={`${name} logo`}
-        width={100}
-        height={50}
+        width={40}
+        height={40}
         className="object-contain"
         onError={() => setErr(true)}
       />

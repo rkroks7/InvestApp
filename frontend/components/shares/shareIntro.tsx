@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Breadcrumbs, { type Crumb } from "../subcomponents/breadcrumbs";
 import RegisterCard from "./registerCard";
@@ -29,6 +31,12 @@ export default function ShareIntro(props: ShareIntroProps) {
     tags, founded, sector, subsector, hq,
     about, website, valuation,
   } = props;
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    const token = localStorage.getItem("auth_token");
+    setIsLoggedIn(!!token);
+  }, []);
 
   const pos = changeAbs >= 0;
 
@@ -114,8 +122,13 @@ export default function ShareIntro(props: ShareIntroProps) {
 
         {/* RIGHT */}
         <div className="space-y-6">
-          <RegisterCard />
-          <WishlistCard name={company} sector={sector} priceINR={investPrice} />
+          {!isLoggedIn && <RegisterCard />}
+
+          <WishlistCard
+            name={company}
+            sector={sector}
+            priceINR={investPrice}
+          />
         </div>
       </div>
     </section>

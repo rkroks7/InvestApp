@@ -19,7 +19,7 @@ export default function ContactInfo({
   blurb = "If you have any questions, or need help, feel free to reach out to us. We usually respond within 24–48 business hours.",
   email = "support@investapp.com",
   phone = "(+91) 999 99 99999",
-  location = "New Delhi, India",
+  location = "Jaipur, India",
   socials,
   className = "",
 }: ContactInfoProps) {

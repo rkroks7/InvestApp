@@ -74,3 +74,12 @@ body {
 @media (min-width: 1536px) {
   .appContainer { max-width: 1400px; }
 }
+
+/* scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}

@@ -10,9 +10,9 @@ export function HeroSection() {
         <div className="flex-1 text-center md:text-left">
           <Heading as="h6" base="font-sans" className="mb-3">Sign in to your Secure Wallet!</Heading>
           <Heading as="h1" className="mb-4">Private Markets, Reimagined. Invest in everything</Heading>
-          <p className="text-themeTealLight">InvestApp’s market data and price discovery tools enable institutional investors, shareholders, and brokers to trade the pre-IPO asset class with more confidence.</p>
+          <p className="text-themeTealLight">AltStock’s market data and price discovery tools enable institutional investors, shareholders, and brokers to trade the pre-IPO asset class with more confidence.</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center md:justify-start">
-            <Button text="Sell Shares" color="themeTeal" variant="outline" size="md" href='/' />
+            <Button text="Sell Shares" color="themeTeal" variant="outline" size="md" href='http://localhost:3000/discover-details?stock=4' />
             <Button text="Invest Now" color="themeTeal" variant="solid" size="md" href='/invest' />
           </div>
         </div>

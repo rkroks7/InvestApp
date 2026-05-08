@@ -67,7 +67,8 @@ export const getStockById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    const stock = await db.Product.findByPk(id);
+    const stockId = Array.isArray(id) ? id[0] : id;
+    const stock = await db.Product.findByPk(stockId);
 
     if (!stock) {
       return res.status(404).json({
@@ -191,7 +192,8 @@ export const updateStock = async (req: MulterRequest, res: Response) => {
       analysis
     } = req.body;
 
-    const stock = await db.Product.findByPk(id);
+    const stockId = Array.isArray(id) ? id[0] : id;
+    const stock = await db.Product.findByPk(stockId);
     if (!stock) {
       return res.status(404).json({
         success: false,
@@ -249,7 +251,8 @@ export const deleteStock = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    const stock = await db.Product.findByPk(id);
+    const userId = Array.isArray(id) ? id[0] : id;
+    const stock = await db.Product.findByPk(userId);
     if (!stock) {
       return res.status(404).json({
         success: false,

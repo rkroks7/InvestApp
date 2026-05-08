@@ -1,4 +1,4 @@
-import { BeyondMarket, BulkDeals, FeaturesSection, HeroSection, InvestappPrice, InvestorKnowledge, MarketInsight, NewsletterCTA, PrivateMarketTrends, MarketPortfolio } from "@/components/containers"
+import { BeyondMarket, FeaturesSection, HeroSection, InvestappPrice, InvestorKnowledge, MarketInsight, NewsletterCTA, PrivateMarketTrends, MarketPortfolio } from "@/components/containers"
 
 export default function Home() {
   return (
@@ -8,7 +8,6 @@ export default function Home() {
       <InvestappPrice />
       <BeyondMarket />
       <MarketPortfolio />
-      <BulkDeals />
       <MarketInsight />
       <InvestorKnowledge />
       <PrivateMarketTrends />

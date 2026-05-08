@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "InvestApp Backend APIs",
-    "description": "Complete API collection for InvestApp backend with Frontend and Admin CMS systems",
+    "description": "Complete API collection for AltStock backend with Frontend and Admin CMS systems",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -128,7 +128,7 @@
               "path": ["admin", "login"]
             }
           }
-        },
+        }
       ]
     },
     {

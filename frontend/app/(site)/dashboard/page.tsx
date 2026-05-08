@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Clipboard, TrendingUp, Download } from "lucide-react";
 import { PortfolioTable } from "@/components/dashboard";
 import UpdatesListing, { type UpdateItem } from "@/components/dashboard/updatesListing";
@@ -18,110 +18,150 @@ function CardHeader({ title, right }: { title: string; right?: React.ReactNode }
   );
 }
 
-/* ---------- circular gauge for Risk ---------- */
-function RiskRing({ pct }: { pct: number }) {
-  const size = 72;
-  const stroke = 10;
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const offset = c * (1 - pct / 100);
+/* ---------- Overview Card ---------- */
+function OverviewCard({
+  totalInvestment,
+  totalCurrent,
+  pnl,
+  pnlPercent,
+}: {
+  totalInvestment: number;
+  totalCurrent: number;
+  pnl: number;
+  pnlPercent: number;
+}) {
+  const isProfit = pnl >= 0;
+
   return (
-    <div className="relative h-[72px] w-[72px]">
-      <svg width={size} height={size} className="rotate-[-90deg]">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#EFF6FB" strokeWidth={stroke} fill="none" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="#F2B705"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          fill="none"
-        />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="text-base font-semibold text-[#F2B705]">{pct}%</span>
+    <div className={cardCls}>
+      <CardHeader title="Portfolio Overview" right={<Clipboard className="h-5 w-5 text-themeTeal/80" />} />
+
+      {/* Current Value */}
+      <div className="text-3xl font-semibold text-themeTeal">
+        ₹ {totalCurrent.toLocaleString()}
+      </div>
+
+      {/* Profit / Loss */}
+      <div
+        className={`mt-2 text-sm font-semibold ${
+          isProfit ? "text-green-600" : "text-red-500"
+        }`}
+      >
+        {isProfit ? "↗" : "↘"} ₹ {Math.abs(pnl).toLocaleString()} ({pnlPercent.toFixed(2)}%)
+      </div>
+
+      {/* Investment */}
+      <div className="mt-3 text-sm text-themeTealLighter">
+        Invested: ₹ {totalInvestment.toLocaleString()}
       </div>
     </div>
   );
 }
 
-/* ---------- cards ---------- */
-function OverviewCard() {
-  return (
-    <div className={cardCls}>
-      <CardHeader title="Portfolio Overview" right={<Clipboard className="h-5 w-5 text-themeTeal/80" />} />
-      <div className="text-3xl font-semibold text-themeTeal">₹28.5L</div>
-      <div className="mt-3 text-sm font-semibold text-emerald-600">↗ +₹4.3L (17.5%)</div>
-      <div className="mt-2 text-sm text-themeTealLighter">Last updated: Aug 10, 02:30 pm</div>
-    </div>
-  );
-}
+/* ---------- Other Cards ---------- */
 function RiskCard() {
-  const pct = 68;
   return (
     <div className={cardCls}>
       <CardHeader title="Portfolio Risk" right={<span className="h-2.5 w-2.5 rounded-full bg-amber-500" />} />
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="text-3xl font-semibold text-themeTeal">6.8</div>
-          <div className="mt-1 text-sm text-slate-500">Risk Score</div>
-          <div className="mt-3 text-sm font-semibold text-amber-500">Moderate Risk</div>
-        </div>
-        <RiskRing pct={pct} />
-      </div>
+      <div className="text-3xl font-semibold text-themeTeal">Auto</div>
+      <div className="mt-2 text-sm text-themeTealLighter">Based on holdings</div>
     </div>
   );
 }
+
 function RecoCard() {
   return (
     <div className={cardCls}>
       <CardHeader title="Smart Recommendations" right={<TrendingUp className="h-5 w-5 text-themeTeal/80" />} />
-      <div className="text-md font-semibold text-themeTeal">Diversify into SaaS</div>
-      <p className="mt-2 text-xs leading-4 text-themeTealLighter">Add B2B SaS companies to reduce sector concentration risk</p>
-      <div className="mt-3 text-sm font-semibold text-themeSkyBlue">Potential ROI: +12%</div>
+      <div className="text-md font-semibold text-themeTeal">Diversify portfolio</div>
+      <p className="mt-2 text-xs text-themeTealLighter">Add more sectors to reduce risk</p>
     </div>
   );
 }
+
 function OpportunityCard() {
   return (
     <div className={cardCls}>
       <CardHeader title="Opportunity Alert" right={<span className="h-3 w-3 rounded-full bg-emerald-600" />} />
-      <div className="text-md font-semibold text-themeTeal">Liquidity Window</div>
-      <p className="mt-2 text-xs leading-4 text-themeTealLighter">Razorpay secondary sale opportunity available</p>
-      <div className="mt-3 text-sm font-semibold text-emerald-700">Est. Premium: 15–20%</div>
+      <div className="text-md font-semibold text-themeTeal">Market opportunities</div>
+      <p className="mt-2 text-xs text-themeTealLighter">Watch trending stocks</p>
     </div>
   );
 }
 
-/* ---------- page ---------- */
+/* ---------- MAIN PAGE ---------- */
 export default function DashboardPage() {
-  const rows = useMemo(
-    () => [
-      { id: "r1", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▲ 12.5%", risk: "Low" as const, action: "Buy" as const },
-      { id: "r2", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▼ 12.5%", risk: "High" as const, action: "Sell" as const },
-      { id: "r3", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▲ 12.5%", risk: "Low" as const, action: "Buy" as const },
-      { id: "r4", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▼ 12.5%", risk: "High" as const, action: "Sell" as const },
-      { id: "r5", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▲ 12.5%", risk: "Low" as const, action: "Sell" as const },
-      { id: "r6", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▼ 12.5%", risk: "High" as const, action: "Sell" as const },
-      { id: "r7", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▲ 12.5%", risk: "Low" as const, action: "Sell" as const },
-      { id: "r8", company: "Razorpay", sector: "Fintech", shares: 150, price: "₹8,500", value: "₹1,275,000", change: "▼ 12.5%", risk: "High" as const, action: "Sell" as const },
-    ],
-    []
-  );
+  const [rows, setRows] = useState<any[]>([]);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("portfolio");
+
+    if (stored) {
+      setRows(JSON.parse(stored));
+    } else {
+      fetch("http://localhost:8888/api/admin/stocks", {
+        headers: {
+          token: localStorage.getItem("auth_token") || "",
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          const stocks = data.data.stocks;
+
+          const shuffled = [...stocks].sort(() => 0.5 - Math.random());
+          const selected = shuffled.slice(0, Math.floor(Math.random() * 6) + 10);
+
+          const generated = selected.map((stock: any, index: number) => {
+            const qty = Math.floor(Math.random() * 20) + 1;
+            const value = stock.price * qty;
+
+            return {
+              id: `r${index}`,
+              company: stock.company_name,
+              sector: "Private Market",
+              shares: qty,
+              price: `₹${stock.price}`,
+              value: `₹${value.toLocaleString()}`,
+              change:
+                stock.price_change > 0
+                  ? `▲ ${stock.price_change}`
+                  : `▼ ${Math.abs(stock.price_change)}`,
+              risk: stock.price_change > 0 ? "Low" : "High",
+              action: stock.price_change > 0 ? "Buy" : "Sell",
+            };
+          });
+
+          localStorage.setItem("portfolio", JSON.stringify(generated));
+          setRows(generated);
+        });
+    }
+  }, []);
+
+  // ✅ CALCULATIONS (FIXED)
+  const totalInvestment = rows.reduce((acc, item) => {
+    const value = Number(item.value.replace(/[₹,]/g, ""));
+    return acc + value;
+  }, 0);
+
+  const totalCurrent = rows.reduce((acc, item) => {
+    const base = Number(item.value.replace(/[₹,]/g, ""));
+    return acc + base;
+  }, 0);
+
+  const pnl = totalCurrent - totalInvestment;
+
+  const pnlPercent =
+    totalInvestment > 0 ? (pnl / totalInvestment) * 100 : 0;
 
   const updates: UpdateItem[] = [
-    { id: "u1", title: "Razorpay shares up 12.5% today", time: "2 hours ago", state: "live", href: "#" },
-    { id: "u2", title: "Swiggy sell requests pending approval", time: "6 hours ago", state: "live", href: "#" },
-    { id: "u3", title: "New liquidity window available for OLA Electric", time: "1 day ago", state: "muted", href: "#" },
-    { id: "u4", title: "Swiggy sell requests pending approval", time: "6 hours ago", state: "muted", href: "#" },
+    { id: "u1", title: "Market is trending upward", time: "2 hours ago", state: "live", href: "#" },
+    { id: "u2", title: "New stocks added to portfolio", time: "6 hours ago", state: "live", href: "#" },
+    { id: "u3", title: "Watchlist updated", time: "1 day ago", state: "muted", href: "#" },
   ];
 
   return (
     <section>
-      {/* header */}
+      {/* Header */}
       <div className="mb-4 flex flex-col gap-3 rounded bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
         <Heading as="h5" className="font-semibold">
           Portfolio Dashboard
@@ -137,48 +177,33 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* top summary cards */}
+      {/* Cards */}
       <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <OverviewCard />
+        <OverviewCard
+          totalInvestment={totalInvestment}
+          totalCurrent={totalCurrent}
+          pnl={pnl}
+          pnlPercent={pnlPercent}
+        />
         <RiskCard />
         <RecoCard />
         <OpportunityCard />
       </div>
 
-      {/* holdings + updates */}
+      {/* Holdings */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        {/* holdings */}
         <section className="min-w-0 rounded bg-white p-4">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <Heading as="h5" className="text-themeTeal">
-              Holdings
-            </Heading>
-            <div className="flex items-center gap-2">
-              <select className="rounded-sm border border-themeTealLighter px-3 py-2 text-sm text-themeTeal focus:outline-none">
-                <option>All Sectors</option>
-                <option>Fintech</option>
-                <option>SaaS</option>
-              </select>
-              <select className="rounded-sm border border-themeTealLighter px-3 py-2 text-sm text-themeTeal focus:outline-none">
-                <option>1Y</option>
-                <option>6M</option>
-                <option>3M</option>
-              </select>
-            </div>
-          </div>
+          <Heading as="h5" className="text-themeTeal mb-4">
+            Holdings
+          </Heading>
 
-          {/* table: scroll on small screens */}
-          <div className="-mx-2 overflow-x-auto sm:mx-0">
-            <div className="min-w-[720px] sm:min-w-0">
-              <PortfolioTable rows={rows} />
-            </div>
+          <div className="overflow-x-auto">
+            <PortfolioTable rows={rows} />
           </div>
         </section>
 
-        {/* updates (right column) */}
         <aside className="space-y-4 lg:sticky lg:top-4">
           <UpdatesListing items={updates} heading="Recent Activities" className="p-2" />
-          <UpdatesListing items={updates} heading="Upcoming Opportunities & Events" className="p-2" />
         </aside>
       </div>
     </section>

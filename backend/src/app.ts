@@ -1,55 +1,65 @@
-import express from 'express';
-import routes from "./routes";
-import migrationRoutes from "./routes/migration-routes";
+import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import morgan from "morgan"; // 📌 Added morgan
-import './utils/database'; // Import database to ensure initialization
-// import { poolMonitor } from './utils/pooling'; // Pool monitoring disabled
+import morgan from "morgan";
 
-import apiResponse from './utils/apiResponse';
-const corsOptions = {
-  origin: [
-    process.env.FRONTEND_URL || 'http://localhost:3000',
-    'https://investapp.click',
-    'https://www.investapp.click',
-    'http://localhost:3001', 
-    'http://127.0.0.1:3000', 
-    'http://65.2.169.56:3000'
-  ], // Allow specific origins
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // Allowed HTTP methods
-  credentials: true, // Allow cookies and credentials
-  allowedHeaders: ['Content-Type', 'Authorization', 'token'], // Allow specific headers
-  optionsSuccessStatus: 200 // For legacy browser support
-};
+import routes from "./routes";
+import migrationRoutes from "./routes/migration-routes";
+
+import "./utils/database";
+import apiResponse from "./utils/apiResponse";
+
+import newsRouter from "./routes/newsRouter";
+
+// ✅ Load env FIRST
+dotenv.config();
 
 const app = express();
 const port = 8888;
 
-// Trust proxy for nginx reverse proxy
-app.set('trust proxy', 1);
+// ✅ CORS OPTIONS
+const corsOptions = {
+  origin: [
+    process.env.FRONTEND_URL || "http://localhost:3000",
+    "https://investapp.click",
+    "https://www.investapp.click",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://65.2.169.56:3000",
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  credentials: true,
+  allowedHeaders: ["Content-Type", "Authorization", "token"],
+  optionsSuccessStatus: 200,
+};
 
+// ✅ VERY IMPORTANT: CORS FIRST
 app.use(cors(corsOptions));
+app.use("/api/news", newsRouter);
+// ✅ Body parsers
 app.use(express.json());
-app.use(express.urlencoded({ extended: true })); // Add support for form data
-dotenv.config();
-app.use(apiResponse);
+app.use(express.urlencoded({ extended: true }));
+
+// ✅ Logging
 app.use(morgan("dev"));
-// 📌 Use morgan for logging HTTP requests
 
+// ✅ Custom middleware
+app.use(apiResponse);
 
-app.use('/api', routes);
-app.use('/api/migration', migrationRoutes);
-app.get('/', (req, res) => {
-  res.send('Welcome to you');
+// ✅ Routes
+
+app.use("/api", routes);
+app.use("/api/migration", migrationRoutes);
+
+// ✅ Root route
+app.get("/", (req, res) => {
+  res.send("Welcome to you");
 });
 
+// ✅ Start server
 app.listen(port, () => {
   console.log(`🚀 Server started at http://localhost:${port}`);
-  console.log(`📊 Health check available at http://localhost:${port}/api/health/health`);
-  
-  // Pool monitoring disabled - not required for this application
-  // setTimeout(() => {
-  //   poolMonitor.startMonitoring(30000);
-  // }, 5000);
+  console.log(
+    `📊 Health check: http://localhost:${port}/api/health/health`
+  );
 });

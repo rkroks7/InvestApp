@@ -15,11 +15,11 @@ type Props = {
 };
 
 export function InvestappPrice({
-  eyebrow = "INVESTAPP PRICE",
+  eyebrow = "ALTSTOCK PRICE",
   title = "A new standard for private market pricing insight",
-  description = "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.",
+  description = "Access exclusive opportunities in pre-IPO and private companies. Track prices, analyze trends, and invest early.",
   ctaLabel = "Learn more",
-  ctaHref = "#",
+  ctaHref = "http://localhost:3000/invest",
   imageSrc = "/images/investapp-price-hero.webp", // export your composite graphic
   imageAlt = "Private market pricing visualization",
 }: Props) {
